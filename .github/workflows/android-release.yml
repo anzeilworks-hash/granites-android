@@ -61,6 +61,9 @@ jobs:
             release-out/anzeil-crm-android.apk \
             release-out/SHA256SUMS.txt \
             --title "Anzeilworks Mobile APK ${{ steps.ver.outputs.tag }}" \
+            --notes "## Direct Downloads
+          - **Android (.apk)**: https://github.com/anzeilworks-hash/granites-android/releases/download/${{ steps.ver.outputs.tag }}/anzeil-crm-android.apk
+          - **Windows Desktop Server (.exe)**: https://github.com/anzeilworks-hash/anzeil-crm-standalone/releases/latest/download/anzeil-crm-windows-x64.exe" \
             --generate-notes
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
