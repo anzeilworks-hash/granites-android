@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Strict HTTP host enforcement for arbitrary RFC1918 LAN IPs is validated by isAllowedLocalHttpHost in Dart;
+         public domains must use HTTPS. -->
+    <base-config cleartextTrafficPermitted="true" />
+</network-security-config>

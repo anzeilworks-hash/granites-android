@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en-IN" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Granites 24/7 Access · Anzeilworks</title>
+  <style>
+    :root {
+      --bg: #0b0b0b;
+      --surface: rgba(20, 20, 19, 0.94);
+      --surface-2: #1b1c1e;
+      --border: #2a2a28;
+      --text: #f7f6f2;
+      --muted: #a1a19a;
+      --signal: #ff6a13;
+      --ok: #22c55e;
+      --warn: #f59e0b;
+    }
+    html[data-theme="light"] {
+      --bg: #f7f6f2;
+      --surface: rgba(255, 255, 255, 0.95);
+      --surface-2: #efede6;
+      --border: #d9d6cf;
+      --text: #0b0b0b;
+      --muted: #57564f;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: url("../anzeil/pattern-03-grey-waves.svg");
+      background-size: 560px auto;
+      background-position: center;
+      opacity: 0.14;
+      pointer-events: none;
+      z-index: 0;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand img.badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: #0b0b0b;
+      border: 1px solid rgba(255, 106, 19, 0.45);
+      padding: 4px;
+      object-fit: contain;
+    }
+    .brand-title {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .brand-sub {
+      font-size: 11px;
+      color: var(--signal);
+      font-weight: 600;
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 106, 19, 0.45);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 11px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .pill-btn img { height: 12px; width: auto; object-fit: contain; }
+
+    main {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      padding: 16px;
+      max-width: 720px;
+      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid rgba(255, 106, 19, 0.4);
+      border-top: 3px solid var(--signal);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url("../anzeil/pattern-04-halftone.svg");
+      background-size: 260px auto;
+      background-position: right top;
+      background-repeat: no-repeat;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+    .hero-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .hero h1 {
+      margin: 8px 0 4px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+    .cta-primary {
+      position: relative;
+      z-index: 1;
+      margin-top: 14px;
+      width: 100%;
+      border: 0;
+      border-radius: 12px;
+      padding: 13px 16px;
+      background: var(--signal);
+      color: #0b0b0b;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(255, 106, 19, 0.25);
+    }
+    .cta-primary:active { transform: scale(0.99); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .status-chip {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+    .status-chip.ok { border-color: rgba(34, 197, 94, 0.5); color: var(--ok); }
+    .status-chip.warn { border-color: rgba(245, 158, 11, 0.5); color: var(--warn); }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .preset {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .preset.active {
+      border-color: var(--signal);
+      color: var(--signal);
+    }
+    .url-row {
+      display: flex;
+      gap: 8px;
+    }
+    .url-row input {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+    }
+    .btn-sm {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .hint {
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .hint code {
+      color: var(--signal);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .tile {
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--signal);
+      border-radius: 12px;
+      padding: 12px;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .tile:active { transform: scale(0.98); }
+    .tile-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--signal);
+    }
+    .tile-name {
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+    .tile-desc {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 12px 16px;
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+      text-align: center;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+    .footer-links a {
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .footer-links a.signal { color: var(--signal); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img class="badge" src="../anzeil/badge-final.png" alt="Anzeilworks" />
+      <div>
+        <div class="brand-title">Granites 24/7</div>
+        <div class="brand-sub">Mobile Access Hub</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="pill-btn" id="themeBtn" onclick="toggleTheme()">Light</button>
+      <a class="pill-btn" href="https://anzeilworks.in/">
+        <span>Made by</span>
+        <img id="headerLogo" src="../anzeil/logo-primary-ink.png" alt="Anzeilworks" />
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-top">
+        <div>
+          <img id="heroLogo" src="../anzeil/logo-primary-ink.png" alt="Anzeilworks" style="height:20px;width:auto;object-fit:contain;" />
+          <h1>Granites 24/7 CRM &amp; ERP</h1>
+          <p>One-tap mobile access to leads, deals, Godown inventory, GST invoicing, attendance, and DPDP WhatsApp workflows.</p>
+        </div>
+      </div>
+      <button type="button" class="cta-primary" onclick="launchRoute('/crm')">
+        <span>Open Granites 24/7 Workspace →</span>
+      </button>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <span class="card-title">Server Connection</span>
+        <span id="connStatus" class="status-chip warn">Checking...</span>
+      </div>
+      <div class="preset-row">
+        <button type="button" class="preset" data-url="http://127.0.0.1:8010" onclick="selectPreset(this)">USB Phone (127.0.0.1)</button>
+        <button type="button" class="preset" data-url="http://10.0.2.2:8010" onclick="selectPreset(this)">Emulator (10.0.2.2)</button>
+      </div>
+      <div class="url-row">
+        <input id="serverUrl" type="url" value="http://127.0.0.1:8010" placeholder="http://127.0.0.1:8010" />
+        <button type="button" class="btn-sm" onclick="saveAndPing()">Test</button>
+      </div>
+      <div class="hint">
+        For USB phone access with zero open firewall ports, run on laptop:
+        <code>adb reverse tcp:8010 tcp:8010</code>
+      </div>
+    </section>
+
+    <section class="grid">
+      <button type="button" class="tile" onclick="launchRoute('/crm/dashboard')">
+        <span class="tile-tag">CRM &amp; Sales</span>
+        <span class="tile-name">Dashboard</span>
+        <span class="tile-desc">Revenue in ₹ Lakhs &amp; pipeline conversion</span>
+      </button>
+      <button type="button" class="tile" onclick="launchRoute('/crm/godown')">
+        <span class="tile-tag">Inventory</span>
+        <span class="tile-name">Godown Stock</span>
+        <span class="tile-desc">Granite slabs, tiles &amp; custom details</span>
+      </button>
+      <button type="button" class="tile" onclick="launchRoute('/crm/erp')">
+        <span class="tile-tag">Billing</span>
+        <span class="tile-name">Granites 24/7 ERP</span>
+        <span class="tile-desc">Quotations, Invoices &amp; G247 payments</span>
+      </button>
+      <button type="button" class="tile" onclick="launchRoute('/crm/attendance')">
+        <span class="tile-tag">Workforce</span>
+        <span class="tile-name">Attendance</span>
+        <span class="tile-desc">1-tap shift marking &amp; staff roster</span>
+      </button>
+      <button type="button" class="tile" onclick="launchRoute('/crm/automation')">
+        <span class="tile-tag">n8n · MariaDB</span>
+        <span class="tile-name">WhatsApp &amp; DPDP</span>
+        <span class="tile-desc">Consents, alerts &amp; 90-day compliance</span>
+      </button>
+      <button type="button" class="tile" onclick="launchRoute('/crm/master-settings')">
+        <span class="tile-tag">System</span>
+        <span class="tile-name">Master Settings</span>
+        <span class="tile-desc">Demo toggle, Theme &amp; Redis/DB status</span>
+      </button>
+      <button type="button" class="tile" onclick="launchRoute('/crm/deals')">
+        <span class="tile-tag">Pipeline</span>
+        <span class="tile-name">Deals &amp; Leads</span>
+        <span class="tile-desc">Inquiries, quotes &amp; activity logs</span>
+      </button>
+      <button type="button" class="tile" onclick="launchRoute('/crm/help')">
+        <span class="tile-tag">Support</span>
+        <span class="tile-name">Anzeilworks Help</span>
+        <span class="tile-desc">Guides, ticket notes &amp; helplines</span>
+      </button>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      Made by <strong>Anzeilworks</strong> · Granites 24/7 CRM &amp; ERP
+    </div>
+    <div class="footer-links">
+      <a class="signal" href="https://anzeilworks.in/">anzeilworks.in ↗</a>
+      <a href="mailto:anzeilworks@gmail.com">anzeilworks@gmail.com</a>
+      <a href="tel:+919492503693">+91 9492503693</a>
+      <a href="tel:+919703245764">+91 9703245764</a>
+      <a href="https://wa.me/919492503693">WhatsApp ↗</a>
+    </div>
+  </footer>
+
+  <script>
+    const STORAGE_URL = "granites_server_url";
+    const STORAGE_THEME = "theme";
+
+    function normalizeBase(raw) {
+      let val = (raw || "").trim().replace(/\/+$/, "");
+      if (!val) val = "http://127.0.0.1:8010";
+      // Allow http only for loopback / private LAN ranges, or https anywhere
+      try {
+        const u = new URL(val);
+        const host = u.hostname;
+        const isPrivate =
+          host === "127.0.0.1" ||
+          host === "localhost" ||
+          host === "10.0.2.2" ||
+          host.startsWith("192.168.") ||
+          host.startsWith("10.") ||
+          /^172\.(1[6-9]|2\d|3[01])\./.test(host);
+        if (u.protocol === "https:" || (u.protocol === "http:" && isPrivate)) {
+          return u.origin;
+        }
+      } catch (_) {}
+      return "http://127.0.0.1:8010";
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem(STORAGE_THEME, theme);
+      const isDark = theme !== "light";
+      document.getElementById("themeBtn").textContent = isDark ? "Light" : "Dark";
+      const logo = isDark ? "../anzeil/logo-primary-ink.png" : "../anzeil/logo-primary-chalk.png";
+      document.getElementById("headerLogo").src = logo;
+      document.getElementById("heroLogo").src = logo;
+    }
+
+    function toggleTheme() {
+      const dark = document.documentElement.getAttribute("data-theme") !== "light";
+      applyTheme(dark ? "light" : "dark");
+    }
+
+    function syncPresetHighlight(base) {
+      document.querySelectorAll(".preset").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.url === base);
+      });
+    }
+
+    function selectPreset(btn) {
+      document.getElementById("serverUrl").value = btn.dataset.url;
+      saveAndPing();
+    }
+
+    async function checkServer(base) {
+      const chip = document.getElementById("connStatus");
+      chip.className = "status-chip warn";
+      chip.textContent = "Checking...";
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 3000);
+      try {
+        const res = await fetch(base + "/api/method/ping", { signal: ctrl.signal });
+        if (res.ok) {
+          chip.className = "status-chip ok";
+          chip.textContent = "Online";
+          return true;
+        }
+      } catch (_) {}
+      finally {
+        clearTimeout(timer);
+      }
+      chip.className = "status-chip warn";
+      chip.textContent = "Offline / Check URL";
+      return false;
+    }
+
+    function saveAndPing() {
+      const input = document.getElementById("serverUrl");
+      const base = normalizeBase(input.value);
+      input.value = base;
+      localStorage.setItem(STORAGE_URL, base);
+      syncPresetHighlight(base);
+      checkServer(base);
+    }
+
+    function launchRoute(path) {
+      const input = document.getElementById("serverUrl");
+      const base = normalizeBase(input.value);
+      input.value = base;
+      localStorage.setItem(STORAGE_URL, base);
+      window.location.href = base + path;
+    }
+
+    (function init() {
+      const savedTheme = localStorage.getItem(STORAGE_THEME) || "dark";
+      applyTheme(savedTheme);
+      const savedUrl = normalizeBase(localStorage.getItem(STORAGE_URL) || "http://127.0.0.1:8010");
+      document.getElementById("serverUrl").value = savedUrl;
+      syncPresetHighlight(savedUrl);
+      checkServer(savedUrl);
+    })();
+  </script>
+</body>
+</html>

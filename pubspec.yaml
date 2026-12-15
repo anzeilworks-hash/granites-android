@@ -1,0 +1,25 @@
+name: granites_android
+description: "Granites 24/7 Native Android CRM, ERP, Godown & DPDP App by Anzeilworks."
+publish_to: 'none'
+version: 2.0.0+2
+
+environment:
+  sdk: ^3.5.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  webview_flutter: ^4.10.0
+  url_launcher: ^6.3.1
+  shared_preferences: ^2.3.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/html/
+    - assets/anzeil/
