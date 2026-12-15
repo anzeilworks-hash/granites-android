@@ -282,12 +282,12 @@ void main() {
       req.response.headers.contentType = ContentType.json;
       req.response.write(jsonEncode({
         'tag_name': 'v2.1.0',
-        'html_url': 'https://github.com/mukkasrikar/granites-android/releases/tag/v2.1.0',
+        'html_url': 'https://github.com/anzeilworks-hash/granites-android/releases/tag/v2.1.0',
         'body': 'Wi-Fi auto update',
         'assets': [
           {
             'name': 'anzeil-crm-android.apk',
-            'browser_download_url': 'https://github.com/mukkasrikar/granites-android/releases/download/v2.1.0/anzeil-crm-android.apk',
+            'browser_download_url': 'https://github.com/anzeilworks-hash/granites-android/releases/download/v2.1.0/anzeil-crm-android.apk',
           }
         ],
       }));

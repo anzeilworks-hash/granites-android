@@ -583,7 +583,7 @@ class GranitesApiClient extends ChangeNotifier {
   }
 
   static const String currentAppVersion = '2.0.0';
-  String androidUpdateRepo = 'mukkasrikar/granites-android';
+  String androidUpdateRepo = 'anzeilworks-hash/granites-android';
 
   static bool isNewerSemver(String latest, String current) {
     List<int> parse(String s) => s
